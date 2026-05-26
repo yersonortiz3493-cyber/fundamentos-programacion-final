@@ -1,0 +1,51 @@
+"""
+Problema 5: Matriz de horas trabajadas por un equipo durante la semana.
+Autor: YERSON ORTIZ LOAIZA
+Curso: Fundamentos de Programación - UNAD
+"""
+
+# Función para calcular total de horas de un recurso
+def calcular_total_horas(horas_dias):
+    """
+    Recibe una lista con horas por día (L a V)
+    Retorna la suma total
+    """
+    return sum(horas_dias)
+
+# Función para clasificar la jornada según el total de horas
+def clasificar_jornada(total_horas, umbral=40):
+    """
+    Retorna 'Sobretiempo' si total_horas > umbral, 
+    de lo contrario 'Horario Estándar o inferior'
+    """
+    if total_horas > umbral:
+        return "Sobretiempo"
+    else:
+        return "Horario Estándar o inferior"
+
+# Función principal
+def main():
+    # Matriz: [Nombre, L, M, Mi, J, V]
+    matriz_horas = [
+        ["Ana", 8, 8, 8, 8, 8],
+        ["Luis", 9, 9, 9, 9, 9],
+        ["María", 7, 7, 7, 7, 7],
+        ["Carlos", 10, 10, 10, 10, 10]
+    ]
+    
+    umbral = 40
+    
+    print("=== Reporte de horas semanales ===")
+    print("Recurso\t\tTotal Horas\tClasificación")
+    print("--------------------------------------------")
+    
+    for recurso in matriz_horas:
+        nombre = recurso[0]
+        horas_dias = recurso[1:]  # desde índice 1 hasta el final
+        total = calcular_total_horas(horas_dias)
+        clasificacion = clasificar_jornada(total, umbral)
+        print(f"{nombre}\t\t{total}\t\t{clasificacion}")
+
+# Punto de entrada del programa
+if __name__ == "__main__":
+    main()
